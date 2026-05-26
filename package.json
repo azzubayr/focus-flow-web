@@ -1,0 +1,13 @@
+{
+  "name": "focus-flow-web",
+  "version": "1.0.0",
+  "description": "Premium glassmorphic productivity dashboard and focus timer.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "http-server -p 8080"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Flow — Optimize Your Time Surgically</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Focus Flow is a premium, glassmorphic productivity dashboard featuring a customizable focus timer, synthesized ambient sounds, task management, and interactive visual insights.">
+  <meta name="keywords" content="productivity, timer, pomodoro, task manager, analytics, soundscapes, glassmorphism">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background shapes for glassmorphism highlights -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <div class="logo-text">
+          <h1>Focus <span class="accent-text">Flow</span></h1>
+          <p class="tagline">Surgical Productivity Engine</p>
+        </div>
+      </div>
+
+      <!-- Header Stats Dashboard -->
+      <div class="header-stats">
+        <div class="stat-card" id="header-streak-card">
+          <span class="stat-label">Focus Streak</span>
+          <span class="stat-value" id="stat-streak">0 days</span>
+        </div>
+        <div class="stat-card" id="header-today-card">
+          <span class="stat-label">Today's Focus</span>
+          <span class="stat-value" id="stat-today-time">00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="app-grid">
+      
+      <!-- Left Column: Focus Controller & Ambient Soundscapes -->
+      <section class="grid-col timer-section glass-panel" aria-labelledby="timer-heading">
+        <h2 id="timer-heading" class="sr-only">Focus Timer</h2>
+        
+        <!-- Timer Mode Selector -->
+        <div class="timer-modes">
+          <button id="mode-pomodoro" class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+          <button id="mode-short-break" class="mode-btn" data-mode="short-break">Short Break</button>
+          <button id="mode-long-break" class="mode-btn" data-mode="long-break">Long Break</button>
+          <button id="mode-stopwatch" class="mode-btn" data-mode="stopwatch">Chronometer</button>
+        </div>
+
+        <!-- Radial Progress / Visual Timer -->
+        <div class="timer-visual-container">
+          <svg class="progress-ring" viewBox="0 0 220 220">
+            <defs>
+              <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--color-primary)" />
+                <stop offset="100%" stop-color="var(--color-secondary)" />
+              </linearGradient>
+            </defs>
+            <circle class="progress-ring-bg" cx="110" cy="110" r="95"></circle>
+            <circle class="progress-ring-bar" id="timer-progress" cx="110" cy="110" r="95"></circle>
+          </svg>
+          <div class="timer-numeric-display" id="timer-display">25:00</div>
+          <div class="timer-active-task" id="active-task-display">No task active</div>
+        </div>
+
+        <!-- Timer Control Buttons -->
+        <div class="timer-controls">
+          <button id="btn-play-pause" class="control-btn play-btn" aria-label="Start Timer">
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+          <button id="btn-reset" class="control-btn reset-btn" aria-label="Reset Timer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Synthesized Ambient Soundscapes -->
+        <div class="soundscape-control">
+          <h3>Ambient Soundscapes</h3>
+          <div class="sound-grid">
+            <button class="sound-card active" data-sound="none">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <path d="M9 9v6a3 3 0 0 0 3 3h1.586l4.707 4.707A1 1 0 0 0 20 22V4a1 1 0 0 0-1.707-.707L13.586 8H12a3 3 0 0 0-3 3z"></path>
+              </svg>
+              <span>Silence</span>
+            </button>
+            <button class="sound-card" data-sound="rain">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="16" y1="13" x2="16" y2="21"></line>
+                <line x1="8" y1="13" x2="8" y2="21"></line>
+                <line x1="12" y1="15" x2="12" y2="23"></line>
+                <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path>
+              </svg>
+              <span>Forest Rain</span>
+            </button>
+            <button class="sound-card" data-sound="cafe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+              <span>Cafe Ambience</span>
+            </button>
+            <button class="sound-card" data-sound="waves">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 6c.6 0 1.2-.2 1.6-.6L6.2 3c.8-.8 2-.8 2.8 0l2.6 2.4c.4.4 1 .6 1.6.6.6 0 1.2-.2 1.6-.6L17.4 3c.8-.8 2-.8 2.8 0l2.6 2.4c.4.4 1 .6 1.6.6"></path>
+                <path d="M2 12c.6 0 1.2-.2 1.6-.6l2.6-2.4c.8-.8 2-.8 2.8 0l2.6 2.4c.4.4 1 .6 1.6.6.6 0 1.2-.2 1.6-.6l2.6-2.4c.8-.8 2-.8 2.8 0l2.6 2.4c.4.4 1 .6 1.6.6"></path>
+                <path d="M2 18c.6 0 1.2-.2 1.6-.6l2.6-2.4c.8-.8 2-.8 2.8 0l2.6 2.4c.4.4 1 .6 1.6.6.6 0 1.2-.2 1.6-.6l2.6-2.4c.8-.8 2-.8 2.8 0l2.6 2.4c.4.4 1 .6 1.6.6"></path>
+              </svg>
+              <span>Binaural Waves</span>
+            </button>
+          </div>
+
+          <!-- Volume controller -->
+          <div class="volume-slider-container">
+            <span class="volume-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </span>
+            <input type="range" id="sound-volume" min="0" max="1" step="0.05" value="0.5" aria-label="Ambient volume">
+          </div>
+        </div>
+      </section>
+
+      <!-- Center-Right Column: Task Board & Analytics -->
+      <div class="dashboard-right">
+        
+        <!-- Task Management Panel -->
+        <section class="glass-panel tasks-panel" aria-labelledby="tasks-heading">
+          <div class="panel-header">
+            <h2 id="tasks-heading">Task Board</h2>
+            <div class="task-filter-container">
+              <label for="task-filter" class="sr-only">Filter Tasks</label>
+              <select id="task-filter" class="custom-select">
+                <option value="all">All Categories</option>
+                <option value="1">Deep Work</option>
+                <option value="2">Meetings</option>
+                <option value="3">Admin/Email</option>
+                <option value="4">Learning</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Add Task Form -->
+          <form id="add-task-form" class="task-form">
+            <div class="input-group">
+              <input type="text" id="task-input" placeholder="What will you conquer next?" required maxlength="60" aria-label="New Task Name">
+              <select id="category-select" class="custom-select" aria-label="Task Category">
+                <option value="1">Deep Work</option>
+                <option value="2">Meetings</option>
+                <option value="3">Admin/Email</option>
+                <option value="4">Learning</option>
+              </select>
+              <button type="submit" id="add-task-btn" class="btn-primary" aria-label="Add Task">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Task List -->
+          <div class="task-list-container">
+            <ul id="task-list" class="task-list">
+              <!-- Dynamically populated -->
+            </ul>
+          </div>
+        </section>
+
+        <!-- Analytics and Insights Panel -->
+        <section class="glass-panel analytics-panel" aria-labelledby="analytics-heading">
+          <div class="panel-header">
+            <h2 id="analytics-heading">Productivity Insights</h2>
+            <button id="btn-clear-stats" class="text-btn" title="Reset all tracked productivity logs">Clear Data</button>
+          </div>
+
+          <div class="analytics-content">
+            <!-- SVG Doughnut Chart for Category Allocation -->
+            <div class="chart-container">
+              <h3>Focus Distribution</h3>
+              <div class="chart-wrapper">
+                <svg id="chart-categories" viewBox="0 0 200 200">
+                  <!-- Rendered dynamically via app.js -->
+                </svg>
+                <div class="chart-legend" id="chart-legend-container">
+                  <!-- Legend filled dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Interactive Bar/Activity Chart -->
+            <div class="chart-container">
+              <h3>Weekly Progress</h3>
+              <div class="chart-wrapper">
+                <svg id="chart-weekly" viewBox="0 0 320 180">
+                  <!-- Rendered dynamically via app.js -->
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wisdom insights -->
+          <div class="wisdom-section">
+            <svg class="wisdom-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            <p id="wisdom-insight">Start tracking tasks to generate neural focus analytics.</p>
+          </div>
+        </section>
+      </div>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Focus Flow Web Engine &copy; 2026. Built with Vanilla Web Standard Technologies.</p>
+    </footer>
+  </div>
+
+  <!-- Application Logic Javascript -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
